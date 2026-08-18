@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalp Animasyonu</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #050505;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Kalbi oluşturan metinler */
+    .love-word {
+      position: absolute;
+      color: #ea80b0;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-shadow: 0 0 8px #fff, 0 0 12px #ea80b0;
+      white-space: nowrap;
+      opacity: 0.85;
+      animation: horizontal 4s infinite alternate ease-in-out;
+      animation-delay: calc(var(--i) * -100ms);
+    }
+
+    /* Kalp dalgalanma efekti */
+    @keyframes horizontal {
+      0% {
+        transform: translate(var(--x), var(--y)) rotate(-30deg) scale(1);
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) rotate(-15deg) scale(1.08);
+        text-shadow: 0 0 15px #fff, 0 0 25px #ff4081;
+      }
+    }
+
+    /* Ortada beliren mesaj */
+    .center-message {
+      position: absolute;
+      color: #ffffff;
+      font-size: 1.6rem;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.4;
+      text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, 0 0 35px #ffffff;
+      opacity: 0;
+      transform: scale(0.5);
+      animation: revealMessage 1.5s ease-out forwards;
+      animation-delay: 2.5s; 
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    @keyframes revealMessage {
+      0% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="heart-container">
+    <div class="center-message">
+      senden nefret ediyorum<br>onur samed kır<br>-Elifin<3
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('heart-container');
+    const totalPoints = 130; 
+
+    for (let i = 0; i < totalPoints; i++) {
+      const t = (i / totalPoints) * Math.PI * 2;
+      
+      // Kalp parametrik denklem hesaplaması
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+
+      const scale = 16; 
+      const posX = x * scale;
+      const posY = y * scale;
+
+      const span = document.createElement('span');
+      span.className = 'love-word';
+      span.innerText = 'I love you';
+      
+      span.style.setProperty('--i', i);
+      span.style.setProperty('--x', `${posX}px`);
+      span.style.setProperty('--y', `${posY}px`);
+
+      container.appendChild(span);
+    }
+  </script>
+</body>
+</html>
